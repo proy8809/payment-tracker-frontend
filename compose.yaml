@@ -1,0 +1,14 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3000:80"
+    networks:
+      - payment-tracking-net
+
+networks:
+  payment-tracking-net:
+    name: payment-tracking-net
+    driver: bridge
