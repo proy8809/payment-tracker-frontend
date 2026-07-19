@@ -18,6 +18,8 @@
     "autoprefixer": "^10.4",
     "postcss": "^8.5",
     "tailwindcss": "^3.4",
-    "vite": "^6.2"
+    "typescript": "~5.7.0",
+    "vite": "^6.2",
+    "vue-tsc": "^3.3.7"
   }
 }
