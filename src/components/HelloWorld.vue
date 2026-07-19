@@ -5,7 +5,7 @@ const message = ref('Loading...')
 
 onMounted(async () => {
   try {
-    const response = await fetch('/api/hello')
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/hello`)
     const data = await response.json()
     message.value = data.message
   } catch (error) {
