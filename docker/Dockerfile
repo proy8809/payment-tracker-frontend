@@ -1,14 +1,10 @@
 FROM node:20-alpine
 
-WORKDIR /app
+WORKDIR /var/www
 
-COPY package*.json ./
-RUN npm ci
+RUN chown -R node:node /var/www
 
-COPY . .
+COPY --chown=node:node package*.json ./
+COPY --chown=node:node . .
 
-RUN npm run build
-
-EXPOSE 3000
-
-CMD ["npx", "vite", "preview", "--host", "0.0.0.0", "--port", "3000"]
+ENTRYPOINT ["/bin/sh", "-c", "cd /var/www && npm ci --loglevel verbose && npm run dev"]
