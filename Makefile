@@ -7,7 +7,7 @@ up:
 		docker network create --driver bridge $(NETWORK); \
 	fi
 	cp -n .env.example .env 2>/dev/null || true
-	docker compose -p payment-tracking up -d --force-recreate --build
+	docker compose -p payment-tracking-frontend up -d --force-recreate --build
 
 down:
-	docker compose -p payment-tracking down -t 0
+	docker compose -p payment-tracking-frontend down -t 0
