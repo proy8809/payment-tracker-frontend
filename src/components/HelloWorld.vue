@@ -1,12 +1,12 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import api from '../api/client.js'
 
 const message = ref('Loading...')
 
 onMounted(async () => {
   try {
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/hello`)
-    const data = await response.json()
+    const { data } = await api.get('/api/hello')
     message.value = data.message
   } catch (error) {
     message.value = 'Error connecting to API'
