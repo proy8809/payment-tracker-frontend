@@ -20,7 +20,7 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api': {
-        target: 'http://nginx',
+        target: 'http://payment-tracking-nginx',
         changeOrigin: true,
       },
     },
