@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import * as Icons from "@lucide/vue";
-import { computed } from "vue";
+import { type Component, computed } from "vue";
 export type IconName = keyof typeof Icons;
 
 const props = withDefaults(
@@ -8,15 +8,15 @@ const props = withDefaults(
         id: string,
         type?: string
         placeholder?: string,
-        iconName: string,
+        icon: string,
         label: string,
     }>(), {
         placeholder: '',
         type: 'text',
     });
 
-const iconComponent = computed(() => {
-    return Icons[props.iconName as IconName];
+const iconComponent = computed<Component>(() => {
+    return Icons[props.icon as IconName] as Component;
 });
 
 const modelValue = defineModel<string | undefined>();

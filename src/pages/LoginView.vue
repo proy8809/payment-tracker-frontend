@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import AnonymousLayout from "@/layouts/AnonymousLayout.vue";
-import InputControl from "@/components/inputs/InputControl.vue";
-import ButtonControl from "@/components/buttons/ButtonControl.vue";
+import ButtonControl from "@/components/controls/ButtonControl.vue";
+import InputIconControl from "@/components/controls/InputIconControl.vue";
 import { storeToRefs } from "pinia";
 import { useLoginForm } from "@/stores/useLoginForm";
 
@@ -22,19 +22,21 @@ function handleSignInButtonClicked(): void {
         alt-cta-path="/register"
     >
         <template #body>
-            <InputControl id="email"
-                           type="email"
-                           placeholder="you@example.com"
-                           iconName="Mail"
-                           label="Email"
-                           v-model="email"
+            <InputIconControl 
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                icon="Mail"
+                label="Email"
+                v-model="email"
             />
-            <InputControl id="password"
-                           type="password"
-                           placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
-                           iconName="Lock"
-                           label="Password"
-                           v-model="password"
+            <InputIconControl 
+                id="password"
+                type="password"
+                placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
+                icon="Lock"
+                label="Password"
+                v-model="password"
             />
             <ButtonControl label="Sign In" variant="primary" @click="handleSignInButtonClicked" />
         </template>

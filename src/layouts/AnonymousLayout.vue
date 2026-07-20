@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import InputWithIcon from "@/components/inputs/InputWithIcon.vue";
+import InputIconControl from "@/components/controls/InputIconControl.vue";
 import {Wallet} from "@lucide/vue";
 
 defineProps<{
