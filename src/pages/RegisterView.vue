@@ -2,17 +2,23 @@
 import ButtonControl from '@/components/controls/ButtonControl.vue';
 import InputIconControl from '@/components/controls/InputIconControl.vue';
 import AnonymousLayout from '@/layouts/AnonymousLayout.vue';
+import router from '@/router';
 import { useRegisterForm } from '@/stores/useRegisterForm';
 import { storeToRefs } from 'pinia';
 
-const { firstName, lastName, email, password, confirmPassword } = storeToRefs(useRegisterForm());
+const { firstName, lastName, email, password, passwordConfirmation } = storeToRefs(useRegisterForm());
+const { registerUser, reset } = useRegisterForm();
 
-function handleCreateAccountButtonClicked(): void {
-    alert('firstName: ' + firstName.value);
-    alert('lastName: ' + lastName.value);
-    alert('email: ' + email.value);
-    alert('password: ' + password.value);
-    alert('confirmPassword: ' + confirmPassword.value);
+async function handleCreateAccountButtonClicked(): Promise<void> {
+    const response = await registerUser();
+
+    if (response.status !== 204) {
+        alert(response.data.message);
+        return; 
+    }    
+
+    reset();        
+    router.push('/login');
 }
 </script>
 
@@ -58,12 +64,12 @@ function handleCreateAccountButtonClicked(): void {
                 v-model="password"
             />
             <InputIconControl 
-                id="confirmPassword" 
+                id="passwordConfirmation" 
                 type="password" 
                 placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" 
                 icon="Lock" 
                 label="Confirm Password" 
-                v-model="confirmPassword"
+                v-model="passwordConfirmation"
             />
             <ButtonControl 
                 label="Create Account" 
